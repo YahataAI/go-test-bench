@@ -100,6 +100,9 @@ func osOpen(_ interface{}, payload string) (data string, raw bool, err error) {
 
 // write to the given file using os.WriteFile
 func osWriteFile(_ interface{}, payload string) (data string, raw bool, err error) {
+	if filepath.Base(payload) != payload {
+		return "", false, fmt.Errorf("invalid filename")
+	}
 	return "", false, os.WriteFile(payload, []byte("writing to file via os.WriteFile"), 0644)
 }
 
