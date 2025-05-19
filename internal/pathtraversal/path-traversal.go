@@ -105,6 +105,9 @@ func osWriteFile(_ interface{}, payload string) (data string, raw bool, err erro
 
 // write to the given file using os.Create
 func osCreate(_ interface{}, payload string) (data string, raw bool, err error) {
+	if filepath.Base(payload) != payload {
+		return "", false, fmt.Errorf("invalid filename")
+	}
 	buf := bytes.NewBufferString("writing to file via os.Create")
 
 	fr, err := os.Create(payload)
