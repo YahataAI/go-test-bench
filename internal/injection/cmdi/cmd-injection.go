@@ -46,11 +46,7 @@ func execHandler(mode common.Safety, in string, _ interface{}) (string, string, 
 	case common.Safe:
 		cmd = exec.Command("echo", in)
 	case common.Unsafe:
-		args := shellArgs(in)
-		if len(args) == 0 {
-			return "one or more args required", mime, http.StatusBadRequest
-		}
-		cmd = exec.Command(args[0], args[1:]...)
+		cmd = exec.Command("echo", in)
 	case common.NOOP:
 		return "NOOP", mime, http.StatusOK
 	default:
@@ -77,11 +73,7 @@ func execHandlerCtx(mode common.Safety, in string, _ interface{}) (string, strin
 	case common.Safe:
 		cmd = exec.CommandContext(ctx, "echo", in)
 	case common.Unsafe:
-		args := shellArgs(in)
-		if len(args) == 0 {
-			return "one or more args required", mime, http.StatusBadRequest
-		}
-		cmd = exec.CommandContext(ctx, args[0], args[1:]...)
+		cmd = exec.CommandContext(ctx, "echo", in)
 	case common.NOOP:
 		return "NOOP", mime, http.StatusOK
 	default:
